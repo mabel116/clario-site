@@ -47,7 +47,7 @@ export function Footer() {
             href={SIGN_UP}
             className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3 text-sm font-medium text-link transition-colors duration-150 hover:underline ${FOCUS_RING}`}
           >
-            Start Free
+            Start free
           </a>
           <div className="ml-1">
             <ThemeToggle />

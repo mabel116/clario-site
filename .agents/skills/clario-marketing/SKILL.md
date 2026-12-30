@@ -1,11 +1,11 @@
 ---
 name: clario-marketing
-description: Design and build guide for clario-site, the standalone marketing website for Clario (offline-first money tracking for solo creative freelancers). Use for ANY work in clario-site — landing page, hero, navbar, screenshot frames, feature bento, FAQ, CTA band, footer, privacy and terms pages, copy, metadata, SEO, dark mode, mobile layout, motion, performance or review — even if the request is only "fix the spacing" or "tweak the headline". Not for the Clario app codebase; use clario-frontend there.
+description: Design and build guide for clario-site, the standalone marketing website for Clario (offline-first money tracking for independent freelancers and solo service providers). Use for ANY work in clario-site — landing page, hero, navbar, screenshot frames, feature bento, FAQ, CTA band, footer, privacy and terms pages, copy, metadata, SEO, dark mode, mobile layout, motion, performance or review — even if the request is only "fix the spacing" or "tweak the headline". Not for the Clario app codebase; use clario-frontend there.
 ---
 
 # Clario marketing site
 
-The page has one job: a solo freelancer understands in five seconds that Clario tells them **who has paid, even offline**, and feels safe enough to start free. Sign-up, app and marketing site should feel like one product.
+The page has one job: an independent freelancer or solo service provider understands in five seconds that Clario tells them **who has paid, even offline**, and feels safe enough to start free. Sign-up, app and marketing site should feel like one product.
 
 Where sources disagree: the shipped app's real behavior, then this skill, then visual references. Never resolve a conflict by inventing. Report it in one sentence.
 
@@ -32,7 +32,7 @@ A clear ledger with one bold cover. Spend the boldness on the cobalt hero and th
 - Windows PowerShell: run commands with `npm.cmd` (never bare `npm`).
 - Server Components by default. Client code only for the theme toggle, mobile menu and, if needed, the header's scrolled state.
 - Never add: Supabase, PowerSync, service worker, web manifest, secrets, or `overflow: hidden` on `html`/`body`.
-- One app env var: `NEXT_PUBLIC_APP_URL`. Fail the build if it is missing or does not use `http:`/`https:`. `Start Free` goes to `/sign-up`, `Log in` to `/sign-in`. Both are plain `<a>` links.
+- One app env var: `NEXT_PUBLIC_APP_URL`. Fail the build if it is missing or does not use `http:`/`https:`. `Start free` goes to `/sign-up`, `Log in` to `/sign-in`. Both are plain `<a>` links.
 - `/privacy` and `/terms` live on this site.
 
 ```ts
@@ -127,11 +127,11 @@ export default config;
 
 | State | Classes |
 |---|---|
-| Paid | `bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20` |
-| Unpaid | same pattern, `amber` |
-| Partially Paid | same pattern, `blue` |
+| Paid / Received / Connected | `bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20` |
+| Unpaid / Sent | same pattern, `amber` |
+| Partially Paid / Syncing-queued | same pattern, `blue` |
 | Overdue, Reversal | same pattern, `rose` |
-| Draft | same pattern, `zinc` |
+| Draft / Offline idle | `bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700` |
 
 ### Contrast rules
 - On cobalt, all text is **pure white**. `blue-100` is only 4.24:1 on `#2563EB`, and white with opacity is weaker than it looks.
@@ -155,78 +155,87 @@ export default config;
 - Container: `mx-auto max-w-6xl px-5 sm:px-8`. Sections: `py-20 lg:py-28`. Card gaps: `gap-4 lg:gap-6`.
 - Buttons and inputs `rounded-xl`; cards `rounded-2xl border border-line`. No card shadows, no `backdrop-blur`.
 - Marketing buttons are `h-12 px-5 text-sm font-medium`; the navbar button is `h-11 px-3.5 sm:px-5`.
-- Button labels are exactly `Start Free`, `Log in` and `See how it works`. Headlines and headings are sentence case.
+- Button labels are exactly `Start free`, `Log in` and `See how it works`. Headlines and headings are sentence case.
 
 ## 5. Page order
 
 1. **Navbar**
-2. **Hero** with product frame
-3. **Problem strip**
-4. **Features** bento
-5. **Offline band**
-6. **How it works**
-7. **FAQ**
-8. **Closing CTA and footer**
+2. **Hero** with desktop browser frame and mobile parity inset (`lg+`)
+3. **Problem** asymmetric editorial ledger (`01`, `02`, `03`)
+4. **Built for solo work** philosophy & boundaries (`Built for` vs `Deliberately not`)
+5. **Product spotlight & capabilities** (`id="features"`, full-width Dashboard card + 2×2 bento)
+6. **Offline-first lifecycle** (`id="offline"`, Matte Obsidian 3-step band)
+7. **How it works** (`id="how-it-works"`)
+8. **FAQ** (`id="faq"`, split sticky header + 9-item native accordion)
+9. **Closing CTA and footer**
 
 Do not add sections.
 
 ### Navbar
-`sticky top-0 z-40 h-16`, solid `bg-canvas` with `border-b border-line`. Inner row uses `mx-auto max-w-6xl h-full px-4 sm:px-8 flex items-center justify-between gap-3` so `320px` viewports stay comfortable without wrapping. Logo lockup left; `How it works`, `Features`, `FAQ` center; `Log in` and `Start Free` right. Below `md`: logo, `Start Free`, 44×44px menu button. The menu holds the anchors, `Log in` and the theme toggle; it closes on link click and Esc, and returns focus. Give section targets `scroll-mt-20`.
+`sticky top-0 z-40 h-16`, solid `bg-canvas` with `border-b border-line`. Inner row uses `mx-auto max-w-6xl h-full px-4 sm:px-8 flex items-center justify-between gap-3` so `320px` viewports stay comfortable without wrapping. Logo lockup left; `Features`, `Offline`, `How it works` (`hidden lg:inline-flex`), `FAQ` center; `Log in` and `Start free` right. Below `md`: logo, `Start free`, 44×44px menu button. The menu holds all 4 anchors, `Log in` and the theme toggle; it closes on link click and Esc, and returns focus. Give section targets `scroll-mt-20`.
 
 **Logo:** Copy `src/components/ClarioLogo.tsx` from the Clario app repo (stripping any app-only imports like `next/link` if it wraps a link) so both `default` (32×32 `#2563EB` rounded square, `rx="6"`, white notched C-ring, `Clario` in `font-wordmark font-semibold`) and `inverse` (white square, blue mark, white word) variants stay exact. `public/clario-icon.svg` only holds the default blue-badge icon, not the inverse mark.
 
 ### Hero
-Centered. Order: headline, lead, buttons, one plain line, product frame.
+Centered. Order: headline, lead, buttons, one plain line, product frame (desktop browser frame + bottom-right mobile parity inset on `lg+`; plain phone frame below `md`).
 
 - h1: **Know who has paid — even offline.**
-- Lead: "Clario keeps your clients, invoices and payments on your device, so you can see what's still owed without waiting for a signal."
-- Buttons: `Start Free` (`bg-white text-blue-700 hover:bg-blue-50`), `See how it works` (`border border-white/50 hover:bg-white/10 text-white`).
-- Line below: "Free during early access. Sign up with Google."
+- Lead: "Keep clients, invoices, and payments on your device so you always see what's paid and what's still owed — even when your connection drops."
+- Buttons: `Start free` (`bg-white text-blue-700 hover:bg-blue-50`), `See how it works` (`border border-white/50 hover:bg-white/10 text-white`).
+- Line below: "Free to use · Continue with Google"
 - Background: `bg-[linear-gradient(180deg,var(--hero-from)_0%,var(--hero-to)_100%)]` (deepens downward, so contrast only improves). This is the only gradient on the page. No grids, particles or orbs.
-- Padding `pt-16 lg:pt-24`. **Seam:** the cobalt ends about 40% down the frame. Build it with the frame inside the hero wrapper and an absolutely positioned cobalt layer behind, so it cannot drift as the image resizes. No negative-margin guesswork, no overflow.
+- Padding `pt-16 lg:pt-24`. **Seam:** the cobalt ends about 40% down the frame. Build it with the frame inside the hero wrapper and an absolutely positioned `bg-canvas` layer behind the bottom 60%, so it cannot drift as the image resizes. No negative-margin guesswork, no overflow.
 
-### Problem strip
-Three columns (`md:grid-cols-3`), separated by hairlines, no cards.
+### Problem (Asymmetric Editorial Ledger)
+Split 12-col layout (`lg:col-span-5` headline + lead left, `lg:col-span-7` hairline-divided `<ol>` of `01`, `02`, `03` right, no equal icon cards).
 
-| Heading | Line |
-|---|---|
-| "Did they pay that one?" | The answer is split between chats, bank alerts and a spreadsheet. |
-| The signal drops | A cloud app can't show your own records when the connection can't load them. |
-| Too much software | Accounting suites built for teams ask a lot of one person. |
+| # | Heading | Line |
+|---|---|---|
+| `01` | Payment info scattered everywhere | Did they pay the deposit? Checking bank alerts, chat threads, emails, and a half-updated spreadsheet just to be sure. |
+| `02` | Records locked behind a loading screen | Opening a cloud app on patchy Wi-Fi, on a commute, or mid-client message only to stare at a spinner when you just need one balance. |
+| `03` | Accounting suites built for finance departments | Navigating tax categories, payroll, and team seats you never use just to answer whether one invoice is settled. |
 
-### Features bento
-Section header splits on `lg`: h2 left, one short paragraph right; stacked below. Grid is `grid grid-cols-1 lg:grid-cols-12`, spans 7 / 5 on row one, 5 / 7 on row two. Each card: one focused UI cutout on a `bg-shelf` panel (cropped at the panel's bottom edge is fine), then h3 and one or two sentences. The panel is `overflow-hidden`, and the part being claimed is never cropped away.
+### Built for solo work
+Quiet `bg-shelf` contrast band with no screenshot, separating the Hero and Spotlight frames. Split two-column bordered card: `Built for` (`Check` icon) vs `Deliberately not` (`Minus` icon).
+
+### Product spotlight & capabilities
+Section header splits on `lg`: h2 left ("See where you stand financially at a glance."), one short paragraph right; stacked below.
+- **Tier 1:** Full-width two-tone Dashboard spotlight card (`feature-dashboard-light.png`) with checklist (grouped by currency, Needs Attention overdue invoices, Recent activity).
+- **Tier 2:** Grid `grid grid-cols-1 lg:grid-cols-12`, spans 7 / 5 on row one, 5 / 7 on row two. Two-tone Clario card anatomy (`bg-shelf` visual well with `border-b border-line`, `bg-card` copy footer).
 
 | Card | Must show | Copy |
 |---|---|---|
-| Each currency on its own line | Separate NGN and USD balances, never a total | Balances stay grouped by currency and are never added together. 12 currencies supported. |
-| Payments you can trust | Ledger rows, one `mobile_money` shown as "Mobile money", one reversal | Record full or part payments. Fix a mistake with a reversal, so the history stays honest. |
-| One place per client | Drawer tabs `Invoices`, `Payments`, `Links`, `Notes`, outstanding balance | Keep Figma, Drive and contract links beside what the client owes. |
-| PDFs without a connection | A generated PDF page | Create an invoice PDF on your device. Internal notes are never included. |
+| Each currency on its own line | Separate NGN and USD balances, never a total | Balances stay grouped separately by currency and are never added together with invented exchange rates. 12 currencies supported — and multi-currency controls stay hidden if you only bill in one. |
+| Honest payment ledger & reversals | Ledger rows, one `mobile_money` shown as "Mobile money", one reversal | Record full or partial manual payments across cash, bank transfer, card, mobile money, or other. Mistakes are fixed with reversal entries so history stays traceable, and invoice line items lock once payments exist. |
+| Client context beside the money | Drawer tabs `Invoices`, `Payments`, `Links`, `Notes`, outstanding balance | Keep labeled links (Figma, Drive, contracts) and private notes right inside each client's drawer alongside Invoices, Payments, and outstanding balance. External links only — no file uploads. |
+| Invoice PDFs created on your device | A generated PDF page | Generate clean invoice PDFs directly on your device without needing a connection, then share them however you talk to clients. Private internal notes stay off the exported PDF. |
 
-### Offline band
+### Offline-first lifecycle
 Full width, `dark bg-shelf border-y border-line` on the section: it stays obsidian in the light theme and still separates from the `#09090b` page in the dark one. **Tailwind v3.4 gotcha:** `dark:` utility prefixes only match *descendants* of `.dark`, never the `<section>` element itself — rely on the CSS-var tokens (`bg-shelf`, `border-line`, `text-ink`, `text-body`, `text-muted`) directly.
 
-- h2: "Your records stay with you when the signal doesn't"
-- Three static states in a row (stacked on mobile), each icon plus text: `Connected`, `Offline`, `2 queued`.
-- Explain: after you've signed in and your data has synced, you can keep working offline; changes wait on the device and sync when you reconnect.
-- PWA line: "Install it on iPhone, Android or desktop."
+- h2: "Your records stay with you when the signal doesn't."
+- Connected 3-step lifecycle (`01` **Sign in & sync once** / `Connected` emerald pill, `02` **View & update offline** / `Offline` zinc pill, `03` **Reconnect & sync** / `2 queued` blue pill).
+- Honest note: offline access requires an initial online sign-in and sync; wait for queued changes to finish syncing before switching devices or clearing browser data.
+- PWA line: "Installable on phone & desktop."
 
 ### How it works
-An `<ol>` of three, numbered because it is a sequence: **Add a client and currency**, **Create an invoice and share the PDF**, **Record payments as they arrive**. On `lg`, one product visual area on the left and the steps stacked on the right; on mobile the steps come first. Follow one demo invoice through all three, so the reader sees the same record change.
+An `<ol>` of three (`01`, `02`, `03` in `tabular-nums`): **Add a client and currency**, **Create an invoice and share the PDF**, **Record payments as they arrive**. On `lg`, visual sequence on the left (`lg:col-span-7`) and steps on the right (`lg:col-span-5`); on mobile steps come first. Follow one demo invoice (`Harbor Design Co.`) through `Draft` (`zinc`), `Sent` (`amber`), and `Paid` (`emerald`).
 
 ### FAQ
-Native `<details>`/`<summary>`: no JavaScript, keyboard support built in. `summary` is `min-h-11`, with a chevron that rotates on open. Single column `max-w-3xl`.
+Split editorial layout (`lg:col-span-4 lg:sticky lg:top-24` heading left, `lg:col-span-8` native `<details>`/`<summary>` accordion right: no JavaScript, keyboard support built in, `summary` is `min-h-[52px]` with rotating chevron).
 
-- **Is Clario for teams?** No. It is built for one freelancer.
-- **Does Clario collect payments from my clients?** No. You record payments yourself. There is no checkout or bank connection.
-- **What works offline?** After your first sign-in and sync, you can view records, record payments and create PDFs. Changes sync when you reconnect.
-- **How do I sign up?** With Google. Email sign-up isn't open yet while we verify our sending domain.
-- **What does it cost?** Clario is free during early access. (Promise nothing beyond that.)
-- **Can I fix a payment I entered wrongly?** Yes, with a reversal. The original entry stays visible.
+1. **Who is Clario designed for?** Independent freelancers and solo service providers working directly with clients — including designers, developers, writers, marketers, and consultants. It is built for one person, not teams.
+2. **Is Clario an accounting app?** No. Clario tracks clients, invoices, manual payments, and outstanding balances. It does not include payroll, tax filing, bank feeds, or double-entry reports.
+3. **Can I manage clients in different currencies?** Yes. Clario supports 12 currencies (NGN, USD, EUR, GBP, KES, GHS, ZAR, CAD, AUD, INR, JPY, and KRW) and keeps each balance grouped separately without blending totals or inventing exchange rates. Single-currency users don't see extra multi-currency clutter.
+4. **Does Clario automatically collect payments?** No. You record payments manually across cash, bank transfer, card, mobile money, or other. There is no online checkout, payment link, or processor fee.
+5. **What happens when I'm offline?** After your first online sign-in and sync, you can view records, add clients, draft invoices, create PDFs, and record payments without a connection. Changes stay queued on your device and sync when you reconnect.
+6. **Where is my information stored?** Clario keeps a local SQLite copy on your device so records stay reachable offline, and syncs updates to a cloud Postgres database (Supabase via PowerSync) when you're connected. Avoid clearing browser data or switching devices until queued changes finish syncing. (Owner review pending alongside `/privacy`.)
+7. **Can I use Clario on my phone and computer?** Yes. Clario is an installable web app (PWA) for mobile and desktop browsers, with both Light Mode and Dark Mode.
+8. **Is Clario free?** Yes, Clario is currently free to use.
+9. **How do I sign up?** Continue with Google. Public email sign-up isn't open yet while we verify our sending domain.
 
 ### Closing CTA and footer
-Flat `bg-cobalt` panel inset in the container (`rounded-2xl`), inverse logo, h2 "See what you're still owed", one white `Start Free` button. Footer: logo, `Privacy`, `Terms`, `Log in`, `Start Free`, a compact `44×44px` **theme toggle** button (so desktop users can switch Light/Dark too), and the current year. No email capture, no social icons without real accounts.
+Flat `bg-cobalt` panel inset in the container (`rounded-2xl`), inverse logo, h2 "See what you're still owed.", one white `Start free` button, microcopy "Free to use · Continue with Google". Footer: logo, `Privacy`, `Terms`, `Log in`, `Start free`, a compact `44×44px` **theme toggle** button (so desktop users can switch Light/Dark too), and the current year. No email capture, no social icons without real accounts.
 
 ## 6. Screenshots
 
@@ -234,11 +243,12 @@ The product is the only imagery. Use real app screens, not hand-built imitations
 
 - A person captures them. The coding agent never drives a browser or signs in. Until files arrive, render a correctly sized, clearly labelled placeholder and list it as a launch blocker.
 - Demo data only: natural invented names (`Kora Studio`, `Harbor Design Co.`), no real emails, numbers or clients. Figures must be consistent across every shot (invoice total minus payments equals balance).
-- Capture list:
+- Capture list (12 total):
   - Hero desktop dashboard: 1440×900 at 2x, light and dark
   - Hero mobile dashboard: 390×844 at 3x, light and dark
+  - Features spotlight dashboard: 1440×900 at 2x (`feature-dashboard-light.png`)
   - Features bento: 1 crop per bento card (4 total)
-  - How it works: 3 cropped states of the same demo invoice (`Draft` → `Sent` → `Partially Paid` or `Paid`)
+  - How it works: 3 cropped states of the same demo invoice (`Draft` → `Sent` → `Paid`)
 - **Browser frame:** `rounded-2xl border border-line bg-card`, 36px bar with three gray dots, no fake URL or toolbar icons.
 - **Phone:** below `md`, show the mobile capture in a plain rounded border, `max-w-[300px]`. A shrunken desktop dashboard is unreadable.
 - Use `next/image` with real dimensions and `sizes`. Render light and dark images with `dark:hidden` and `hidden dark:block`; keep both lazy by default so the hidden one is not fetched. If mobile LCP measures above 2.5s, switch only the hero frame to an eager theme-matched render (`preload` on Next.js 16). Never set `preload` on both hidden and visible images.

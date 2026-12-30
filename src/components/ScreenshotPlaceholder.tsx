@@ -15,8 +15,8 @@ export interface ScreenshotPlaceholderProps {
   stageLabel?: string;
   /** Optional Tailwind classes for the stage pill */
   stageClassName?: string;
-  /** Compact padding for smaller bento or mobile frames */
-  compact?: boolean;
+  /** Visual density: "default", "compact" (bento/mobile), or "inset" (220px peeking phone) */
+  size?: "default" | "compact" | "inset";
 }
 
 /**
@@ -55,19 +55,22 @@ export function ScreenshotPlaceholder({
   aspectClass,
   stageLabel,
   stageClassName,
-  compact = false,
+  size = "default",
 }: ScreenshotPlaceholderProps) {
+  const isInset = size === "inset";
+  const isCompact = size === "compact";
+
   return (
     <figure
-      className={`relative flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-line bg-nested text-center text-muted ${aspectClass} ${
-        compact ? "p-4" : "p-6 sm:p-8"
+      className={`relative flex w-full min-w-0 flex-col items-center justify-center rounded-xl border border-dashed border-line bg-nested text-center text-muted ${aspectClass} ${
+        isInset ? "rounded-[18px] p-3" : isCompact ? "p-4" : "p-6 sm:p-8"
       }`}
     >
       {stageLabel ? (
         <span
           className={`mb-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
             stageClassName ??
-            "border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-500/20 dark:bg-zinc-500/10 dark:text-zinc-400"
+            "border-zinc-200 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
           }`}
         >
           <span
@@ -78,22 +81,47 @@ export function ScreenshotPlaceholder({
         </span>
       ) : null}
 
-      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-muted">
-        <ImageIcon className="h-5 w-5" aria-hidden="true" />
+      <div
+        className={`flex items-center justify-center rounded-xl border border-line bg-card text-muted ${
+          isInset ? "mb-2.5 h-8 w-8" : "mb-3 h-10 w-10"
+        }`}
+      >
+        <ImageIcon
+          className={isInset ? "h-4 w-4" : "h-5 w-5"}
+          aria-hidden="true"
+        />
       </div>
 
-      <p className="font-mono text-xs font-medium text-ink">
+      <p
+        className={`max-w-full break-all font-mono font-medium text-ink ${
+          isInset ? "text-[11px] leading-4" : "text-xs leading-5"
+        }`}
+      >
         public/images/{filename}
       </p>
       {darkFilename ? (
-        <p className="mt-0.5 font-mono text-xs text-muted">
-          dark: public/images/{darkFilename}
+        <p
+          className={`mt-0.5 max-w-full break-all font-mono text-muted ${
+            isInset ? "text-[11px] leading-4" : "text-xs leading-5"
+          }`}
+        >
+          dark: {isInset ? darkFilename : `public/images/${darkFilename}`}
         </p>
       ) : null}
-      <p className="mt-1.5 text-xs font-medium tabular-nums text-muted">
+      <p
+        className={`font-medium tabular-nums text-muted ${
+          isInset ? "mt-1.5 text-[11px] leading-4" : "mt-1.5 text-xs leading-5"
+        }`}
+      >
         {dimensions}
       </p>
-      <figcaption className="mt-2 max-w-md text-xs leading-5 text-body sm:text-sm sm:leading-6">
+      <figcaption
+        className={`mt-2 max-w-md text-body ${
+          isInset
+            ? "text-[11px] leading-4"
+            : "text-xs leading-5 sm:text-sm sm:leading-6"
+        }`}
+      >
         {description}
       </figcaption>
     </figure>

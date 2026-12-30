@@ -8,9 +8,14 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { SIGN_IN, SIGN_UP } from "@/lib/links";
 
 const NAV_LINKS = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#features", label: "Features" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/#features", label: "Features", desktopClass: "inline-flex" },
+  { href: "/#offline", label: "Offline", desktopClass: "inline-flex" },
+  {
+    href: "/#how-it-works",
+    label: "How it works",
+    desktopClass: "hidden lg:inline-flex",
+  },
+  { href: "/#faq", label: "FAQ", desktopClass: "inline-flex" },
 ] as const;
 
 const FOCUS_RING =
@@ -56,7 +61,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-body transition-colors duration-150 hover:text-ink ${FOCUS_RING}`}
+              className={`${item.desktopClass} min-h-[44px] items-center whitespace-nowrap rounded-xl px-3 text-sm font-medium text-body transition-colors duration-150 hover:text-ink ${FOCUS_RING}`}
             >
               {item.label}
             </Link>
@@ -66,7 +71,7 @@ export function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           <a
             href={SIGN_IN}
-            className={`inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-body transition-colors duration-150 hover:text-ink ${FOCUS_RING}`}
+            className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-xl px-3 text-sm font-medium text-body transition-colors duration-150 hover:text-ink ${FOCUS_RING}`}
           >
             Log in
           </a>
@@ -74,7 +79,7 @@ export function Navbar() {
             href={SIGN_UP}
             className={`inline-flex h-11 items-center justify-center whitespace-nowrap rounded-xl bg-cobalt px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-cobalt-hover ${FOCUS_RING}`}
           >
-            Start Free
+            Start free
           </a>
         </div>
 
@@ -83,7 +88,7 @@ export function Navbar() {
             href={SIGN_UP}
             className={`inline-flex h-11 items-center justify-center whitespace-nowrap rounded-xl bg-cobalt px-3.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-cobalt-hover ${FOCUS_RING}`}
           >
-            Start Free
+            Start free
           </a>
           <button
             ref={triggerRef}
